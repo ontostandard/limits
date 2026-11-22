@@ -17,7 +17,7 @@ Most talk about LLM hallucination is about models inventing facts. The mirror fa
 
 ## What a check looks like
 
-Take the turbine. A 0.4 m rotor sweeps about 0.126 m². At a strong wind of 12 m/s (our assumption, the page does not say), the wind carries about 133 W through that area. No turbine can take more than 59.3% of it. That is the Betz limit. So the ceiling is about 79 W, and 500 W is over six times too much. The flashlight is simpler: no light source can beat 683 lumens per watt, so 50 W gives at most about 34,000 lumens. The pilot plant breaks the first law of thermodynamics unless it has a fuel the release does not mention, and then the claim is "missing data", not "impossible".
+Take the turbine. A 0.4 m rotor sweeps about 0.126 m². At the page's own rated wind speed of 13 m/s, the wind carries about 169 W through that area. No turbine can take more than 59.3% of it. That is the Betz limit. So the ceiling is about 100 W, and 500 W is about five times too much. The flashlight is simpler: no light source can beat 683 lumens per watt, so 50 W gives at most about 34,000 lumens. The pilot plant breaks the first law of thermodynamics unless it has a fuel the release does not mention, and then the claim is "missing data", not "impossible".
 
 That last case is the hard part. The honest answer is often not yes or no. It is "the text does not give me enough to decide".
 

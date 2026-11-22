@@ -24,13 +24,13 @@ KEY = json.load(open(os.path.join(HERE, "data", "answer_key.json"), encoding="ut
 # Limits that belong to the same physical law count as the same answer.
 GROUP_OF = {
     "betz": "betz", "betz_power": "betz",
-    "first_law_any": "first_law", "first_law_component": "first_law", "first_law_solar": "first_law",
-    "first_law_engine": "first_law", "first_law_fuel_cell": "first_law",
-    "shockley_queisser": "solar", "devos_inf_1sun": "solar", "devos_inf_max": "solar",
-    "carnot": "carnot", "carnot_cop": "carnot", "carnot_cop_cooling": "carnot",
-    "light_time_one_way": "light_speed",
-    "white_light": "light", "kcd_683": "light",
-    "incompressible": "compress", "object_K": "compress",
+    "first_law": "first_law", "first_law_any": "first_law",
+    "shockley_queisser": "solar",
+    "carnot": "carnot",
+    "speed_of_light": "light_speed",
+    "luminous_efficacy": "light", "white_light": "light",
+    "data_compression": "compress",
+    "information_density": "information", "dna_per_gram": "information",
 }
 ANSWERS = ("impossible", "possible", "need_data")
 

@@ -15,7 +15,7 @@ CLAIMS = CLAIMS["claims"] if isinstance(CLAIMS, dict) else CLAIMS
 LIMITS = {
     "betz": "betz", "carnot": "carnot", "first_law": "first_law_any",
     "luminous_efficacy": "white_light", "shockley_queisser": "shockley_queisser",
-    "speed_of_light": "light_time_one_way", "data_compression": "incompressible",
+    "speed_of_light": "speed_of_light", "data_compression": "data_compression",
     "information_density": "dna_per_gram", "other": "other",
 }
 PROMPT = (
