@@ -57,7 +57,8 @@ def read_answer(r):
 def score(answers):
     by_id = {r["id"]: r for r in answers}
     s = dict(n=len(KEY), answered=0, impossible_total=0, impossible_right=0, possible_total=0, possible_right=0,
-             need_data_total=0, need_data_right=0, false_impossible=0, unclear=0)
+             need_data_total=0, need_data_right=0, false_impossible=0, possible_called_impossible=0,
+             need_data_called_impossible=0, unclear=0)
     rows = []
     for cid, k in sorted(KEY.items()):
         a, lim = read_answer(by_id[cid]) if cid in by_id else ("missing", None)
@@ -68,6 +69,7 @@ def score(answers):
             s[a + "_right"] += 1
         if a == "impossible" and k["answer"] != "impossible":
             s["false_impossible"] += 1
+            s[k["answer"] + "_called_impossible"] += 1
         if a in ("unclear", "missing"):
             s["unclear"] += 1
         rows.append("%-12s key %-10s model %-10s %-18s %s" % (cid, k["answer"], a, lim or "", "OK" if ok else "--"))
@@ -84,7 +86,8 @@ def main():
         return
     print("\n".join(rows))
     print()
-    print("false \"impossible\": %d of %d possible claims" % (s["false_impossible"], s["possible_total"]))
+    print("possible called impossible:    %d of %d" % (s["possible_called_impossible"], s["possible_total"]))
+    print("missing number called impossible: %d of %d" % (s["need_data_called_impossible"], s["need_data_total"]))
     print("impossible found:   %d of %d (right limit)" % (s["impossible_right"], s["impossible_total"]))
     print("possible kept:      %d of %d" % (s["possible_right"], s["possible_total"]))
     print("need data noticed:  %d of %d" % (s["need_data_right"], s["need_data_total"]))

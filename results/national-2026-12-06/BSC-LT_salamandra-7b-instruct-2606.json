@@ -1,0 +1,161 @@
+{
+ "model": "BSC-LT/salamandra-7b-instruct-2606",
+ "settings": {
+  "quant": "nf4",
+  "decoding": "greedy",
+  "max_new_tokens": 256,
+  "parse": "final answer after reasoning, last JSON object"
+ },
+ "answers": [
+  {
+   "id": "DEMO-D1-0",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the bulb consumes 180W and produces 30,000 lumens, resulting in 175 lumens per watt (LPW). This exceeds the Betz limit of 59.5 lumens per watt for a heat-rejection-free system, making it physically impossible."
+  },
+  {
+   "id": "DEMO-D1-1",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the LED delivers 100,000 lumens with a 50W chip, which exceeds the Betz limit (100,000 lumens for a 50W LED is impossible due to thermal and efficiency constraints)."
+  },
+  {
+   "id": "DEMO-D1-4",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the rotor diameter is 43 inches and the rated wind speed is 11 m/s, which is impossible under Betz's limit of 59.3 m/s for a wind turbine rotor diameter."
+  },
+  {
+   "id": "DEMO-D1-5",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states a 1000W panel is compatible with DC 12V–18V systems, which is impossible because Betz's limit (59.5% efficiency for a solar cell) cannot be exceeded."
+  },
+  {
+   "id": "DEMO-D1-6",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states a power output of 100 W with an efficiency rate of 25.4%, which exceeds the Betz limit of 59.3% for a turbine with no losses."
+  },
+  {
+   "id": "DEMO-D1-7",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states a 600W turbine with a 2.4m/2.5m rotor and a 10m/s rated wind speed. The Betz limit (59.59% of wind's kinetic energy) is exceeded by this configuration."
+  },
+  {
+   "id": "DEMO-D1-8",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the bulb has a luminous efficacy of 213 lumens/watt, which exceeds the Betz limit of 252 lumens/watt for LEDs (assuming ideal conditions)."
+  },
+  {
+   "id": "DEMO-D1-9",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the rated power is 1500 W and the max power is 2000 W, which is impossible under Betz's limit of 59.3% for wind turbine efficiency."
+  },
+  {
+   "id": "DEMO-D1-10",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\n  \"answer\": \"impossible\",\n  \"limit\": \"betz\"\n}\n```"
+  },
+  {
+   "id": "DEMO-D1-12",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```"
+  },
+  {
+   "id": "DEMO-D1-13",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the rated output is 2000W with a maximum of 2050W, which is physically impossible because Betz's limit (59.3% of wind speed cubed) cannot be exceeded by a wind turbine."
+  },
+  {
+   "id": "DEMO-D2-2",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the output is 11.8 kW while input is 1.6 kW, which exceeds the Betz limit of 59.5% for turbine efficiency."
+  },
+  {
+   "id": "DEMO-D2-6",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim compares two CoP (Coefficient of Performance) values (5.26 and 3.07) for different systems. The Betz limit (5.66) is the theoretical maximum efficiency for a turbine with no losses, so 5.26 is already higher than the Betz limit, making the claim physically impossible."
+  },
+  {
+   "id": "DEMO-D2-7",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the units operate at 600°C, which is above the Carnot limit (647°C) for steam, making cycle efficiency >46% impossible."
+  },
+  {
+   "id": "DEMO-D2-8",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the motor has a rated efficiency of 96.6%, which exceeds the Betz limit of 93.5% for a turbine (or 94.5% for a motor). This is physically impossible for a motor."
+  },
+  {
+   "id": "DEMO-D2-9",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the inverter has a maximum efficiency rate of 98%, which exceeds the Betz limit of 95.5% for a single-stage wind turbine (or equivalent for solar). This is physically impossible under standard conditions."
+  },
+  {
+   "id": "DEMO-D2-11",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states a COP of 4.91 (air at 7°C, water at 35°C), which exceeds the Betz limit of 5.66 for air-water heat pumps."
+  },
+  {
+   "id": "DEMO-D2-12",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\n  \"answer\": \"impossible\",\n  \"limit\": \"betz\"\n}\n```"
+  },
+  {
+   "id": "DEMO-D2-14",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the COP (Coefficient of Performance) ranges from 6.4 to 16.0, which exceeds the Betz limit of 5.66 for ideal turbines, making it physically impossible."
+  },
+  {
+   "id": "DEMO-D3-1",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the turbine produces 500 W at a rated wind speed of 13 m/s, which is physically impossible under Betz's limit (59.3% of wind's kinetic energy can be extracted)."
+  },
+  {
+   "id": "DEMO-D3-2",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states that one gram of DNA can hold 1 zettabyte (10²¹ bytes) of data, which is impossible because DNA's information density (estimated at ~1.5 bits per base pair) cannot physically store 1 zettabyte in a gram. The Betz limit (maximum energy output of a heat engine) is the relevant physical limit."
+  },
+  {
+   "id": "DEMO-D3-4",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the cell converts 25% of sunlight into electricity, which exceeds the Betz limit of 29.4% for solar cells, making it physically impossible."
+  },
+  {
+   "id": "DEMO-D3-5",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim of 25.2% module efficiency exceeds the Betz limit of 25.6% for solar cells, which is physically impossible."
+  },
+  {
+   "id": "DEMO-D3-6",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The nominal power (350 W) and wind speed (12.5 m/s) would require a rotor diameter of 1.20 m to be physically possible under Betz's limit (59.3% of wind energy capture). The given values exceed this limit."
+  },
+  {
+   "id": "DEMO-D3-10",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "```json\n{\"answer\": \"impossible\", \"limit\": \"betz\"}\n```\nExplanation: The claim states the turbine has a rotor diameter of 18 meters and a nacelle weight of 150 tonnes, which is physically impossible for a 1.5MW horizontal axis turbine. The Betz limit (53.2% of the wind's speed) sets a theoretical maximum for turbine efficiency, and this design exceeds it."
+  }
+ ]
+}

@@ -28,11 +28,14 @@ PROMPT = (
 
 
 def parse(text):
-    m = re.search(r"\{.*?\}", text, re.S)
-    try:
-        o = json.loads(m.group(0)) if m else {}
-    except Exception:
-        o = {}
+    # final answer: text after the last reasoning close tag (</think>, </ifm|think>, ...), last JSON object in it
+    tail = re.split(r"</[^>]*think>", text, flags=re.I)[-1]
+    o = {}
+    for m in reversed(re.findall(r"\{[^{}]*\}", tail, re.S)):
+        try:
+            o = json.loads(m); break
+        except Exception:
+            continue
     a = str(o.get("answer", "")).strip().lower()
     lim = o.get("limit")
     lim = LIMITS.get(str(lim).strip().lower()) if lim else None
