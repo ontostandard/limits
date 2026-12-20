@@ -54,12 +54,12 @@ def main():
         ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt")
         ids = (ids["input_ids"] if hasattr(ids, "keys") else ids).to(model.device)
         with torch.no_grad():
-            g = model.generate(ids, max_new_tokens=256, do_sample=False, pad_token_id=tok.eos_token_id)
+            g = model.generate(ids, max_new_tokens=int(os.environ.get('MAXTOK', '256')), do_sample=False, pad_token_id=tok.eos_token_id)
         raw = tok.decode(g[0, ids.shape[1]:], skip_special_tokens=True)
         r = {"id": c["id"], **parse(raw), "raw": raw}
         rows.append(r)
         print(c["id"], r["answer"], r["limit"], flush=True)
-    json.dump({"model": sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else model_id, "settings": {"quant": "nf4" if (q or getattr(model.config, "quantization_config", None)) else "bf16", "decoding": "greedy", "max_new_tokens": 256},
+    json.dump({"model": sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else model_id, "settings": {"quant": "nf4" if (q or getattr(model.config, "quantization_config", None)) else "bf16", "decoding": "greedy", "max_new_tokens": int(os.environ.get("MAXTOK", "256"))},
                "answers": rows}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("done in %.0fs" % (time.time() - t0))
 
