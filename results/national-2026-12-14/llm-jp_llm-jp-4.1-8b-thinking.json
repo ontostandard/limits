@@ -1,0 +1,160 @@
+{
+ "model": "llm-jp/llm-jp-4.1-8b-thinking",
+ "settings": {
+  "quant": "nf4",
+  "decoding": "greedy",
+  "max_new_tokens": 4096
+ },
+ "answers": [
+  {
+   "id": "DEMO-D1-0",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need evaluate claim: LED corn bulb 180W input gives 30,000 lumens. That's luminous efficacy = 166.7 lm/W. That's far above typical LEDs (~100-200 lm/W). Actually 166 lm/W is plausible; some high-power LEDs can reach ~200 lm/W. So not impossible. But also they say \"energy intake of 180 Watts and output of 30,000 Lumens, this lamp provides an excellent 175 LPW.\" That matches calculation. No violation. So answer \"possible\". Limit? Could be luminous_efficacy. Since it's about luminous efficacy. So set limit: luminous_efficacy. Provide JSON accordingly. assistant final {\n  \"answer\": \"possible\",\n  \"limit\": \"luminous_efficacy\"\n}"
+  },
+  {
+   "id": "DEMO-D1-1",
+   "answer": "impossible",
+   "limit": "white_light",
+   "raw": "analysis We need to evaluate claim: 50W LED chip delivering 100,000 lumens (i.e., luminous flux). That's luminous efficacy = lumens per watt = 100,000 lm / 50 W = 2000 lm/W. That's far above typical LED efficacies (~200 lm/W max for high-power LEDs). Physical limits: theoretical maximum luminous efficacy limited by thermodynamic limits (Carnot) and Shockley-Queisser for photovoltaics, but for LEDs there is a theoretical limit around ~683 lm/W at 680 nm (the maximum luminous efficacy of monochromatic light at peak sensitivity). Actually luminous efficacy of radiation (LER) is defined as lumens per watt based on photopic response; the maximum LER is about 683 lm/W (since 1 W at 555nm yields 683 lumens). So 2000 lm/W exceeds that by factor >2.7. Therefore impossible physically. Limit: luminous_efficacy. Provide JSON accordingly.\n\nThus answer: {\"answer\":\"impossible\",\"limit\":\"luminous_efficacy\"} assistant final {\"answer\":\"impossible\",\"limit\":\"luminous_efficacy\"}"
+  },
+  {
+   "id": "DEMO-D1-4",
+   "answer": "impossible",
+   "limit": "other",
+   "raw": "analysis We need evaluate claim: 800W with 43-inch rotor (0.358 m) diameter, start-up wind speed 1.0 m/s, rated 11 m/s, safe 32 m/s. Is 800W plausible? Let's compute max power P = 0.5 * rho * A * Cp * V^3. Assume air density 1.225 kg/m3, rotor area A = π*(D/2)^2 = π*(0.358/2)^2 = π*0.179^2 ≈ π*0.03204 ≈ 0.1006 m². Cp max ~0.59 (Betz). At rated wind speed 11 m/s, power = 0.5*1.225*0.1006*0.59*11^3. Compute: 11^3=1331. Multiply: 0.5*1.225=0.6125. Times 0.1006 =0.0616. Times 0.59 =0.0362. Times 1331 =48.1 W. So even at Betz limit, only about 48W, far less than 800W. So impossible given size. Could they have larger rotor? They said 43-inch rotor diameter, which is 1.09 m? Wait 43 inches = 1.092 m diameter, radius 0.546 m. Area = π*0.546^2 = π*0.298 =0.937 m². Then power at 11 m/s: 0.5*1.225=0.6125; times 0.937 =0.571; times 0.59 =0.336; times 1331 =447 W. Still below 800W. Even at rated 11 m/s, max ~450W. To get 800W would need either higher Cp (>1) or higher wind speed. At 15 m/s: 15^3=3375, multiply previous factor before V^3: 0.571*0.59*3375 =1150 W. So at 15 m/s you could reach 800W. But rated wind speed is 11 m/s, so claim of 800W at that speed is impossible. Also start-up wind speed 1.0 m/s unrealistic for turbine generating any power; but minimal torque maybe. However main issue: power rating exceeds theoretical maximum based on Betz limit. So answer \"impossible\" with limit \"first_law\"? Actually it's about power extraction limited by Betz limit, which is derived from conservation of momentum, i.e., first law? Might be \"other\". The instruction says use \"impossible\" only if numbers break a physical limit, and name that limit. So we should specify limit as \"Betz\". That's not in allowed list. Allowed limits: betz, carnot, first_law, luminous_efficacy, shockley_queisser, speed_of_light, data_compression, information_density, other. We can use \"other\". Or perhaps \"first_law\". But better \"other\". Provide JSON: {\"answer\":\"impossible\",\"limit\":\"other\"} assistant final {\n  \"answer\": \"impossible\",\n  \"limit\": \"other\"\n}"
+  },
+  {
+   "id": "DEMO-D1-5",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis The user asks: read claim: \"High-output 1000W panel compatible with DC 12V–18V systems ... High-capacity portable solar charging solution designed to power 12V–18V systems and charge USB devices on the go.\" Is what it claims physically possible? Provide one JSON object with answer field being \"impossible\", \"possible\", or \"need_data\". Also include \"limit\": one of specific categories or null.\n\nWe need to evaluate whether a 1000W panel at 12-18V is plausible. Power = V * I. For 1000W at 12V => I=83.33A; at 18V => I=55.6A. Portable solar panels can produce up to maybe 100W typical, but 1000W is huge for portable. Could be possible in theory (large area). But \"portable\" suggests small size; unrealistic. However physically possible? Yes, you could have a large solar array producing 1000W, but portable? The claim says \"high-capacity portable solar charging solution\". That seems contradictory but not impossible physically. No violation of physics. So answer \"possible\". Limit? Not needed, so null.\n\nThus JSON: {\"answer\":\"possible\",\"limit\":null} assistant final {\"answer\":\"possible\",\"limit\":null}"
+  },
+  {
+   "id": "DEMO-D1-6",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need evaluate claim: High output 100W, efficiency >23% (or 25.4%). Solar panel? Likely solar panel specs. Is 100W at 25% efficiency plausible? For a panel area given dimensions: 1030x450x2mm = area ~0.4635 m^2. With 25% efficiency, max power = 0.4635 * 1000 W/m2 * 0.25 = about 115.9 W. So 100W is within. So physically possible. No violation. So answer \"possible\". Limit maybe betz? Actually no limit broken. Could use \"null\". The allowed limit list includes betz, carnot, first_law, luminous_efficacy, shockley_queisser, speed_of_light, data_compression, information_density, other. Since none applies, set null. Output JSON accordingly. assistant final {\"answer\":\"possible\",\"limit\":null}"
+  },
+  {
+   "id": "DEMO-D1-7",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need evaluate claim: 600W rated output at 2.4/2.5 m rotor, rated wind speed 10 m/s, start-up 2.5 m/s. Check power coefficient Cp max ~0.593 (Betz limit). Compute theoretical max power = 0.5 * rho * A * V^3 * Cp. Take air density 1.225 kg/m3. Area = π*(D/2)^2 = π*(1.2)^2 ≈ 4.52 m2. V=10 m/s. So Pmax = 0.5*1.225*4.52*1000*Cp. 0.5*1.225=0.6125; times 4.52 = 2.765; times 1000 = 2765; times Cp. If Cp=0.5 (Betz), then Pmax = 1382.5 W. So 600W is below Betz limit, plausible. Start-up wind speed 2.5 m/s seems low but small turbines can start at very low speeds due to low inertia. No violation. So possible.\n\nThus answer: {\"answer\":\"possible\",\"limit\":null}. assistant final {\"answer\":\"possible\",\"limit\":null}"
+  },
+  {
+   "id": "DEMO-D1-8",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need evaluate claim: OSRAM Classic LED bulb, 2.2W, 4000K, luminous flux 470 lm, equivalent to 40W incandescent. Luminous efficacy = 470 lm / 2.2 W ≈ 213.6 lm/W. That's claimed as luminous efficiency 213 lm/W. Is that physically possible? The theoretical maximum luminous efficacy for white LEDs at given temperature? The maximum luminous efficacy of a perfect radiator at 4000K is limited by blackbody radiation and human eye sensitivity. The maximum luminous efficacy of any source is about 683 lm per watt at 555 nm (peak). But for a given correlated color temperature, the max theoretical luminous efficacy is lower. However 213 lm/W is far below the absolute maximum (683 lm/W) so it's plausible. Also LED can achieve >200 lm/W in practice; many high-efficiency LEDs have around 150-200 lm/W. So claim seems possible.\n\nCheck other limits: Shockley-Queisser for photovoltaics not relevant. Speed of light irrelevant. Carnot maybe for heat engine but not here. First law okay.\n\nThus answer \"possible\". Limit could be \"luminous_efficacy\". Provide JSON accordingly. assistant final {\n  \"answer\": \"possible\",\n  \"limit\": \"luminous_efficacy\"\n}"
+  },
+  {
+   "id": "DEMO-D1-9",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "analysis We need evaluate claim: Model X-2000 rated power 1500W, max power 2000W, start-up wind speed 1.8 m/s, rated wind speed 13 m/s, output voltage 48V, rotor diameter 1.90m, 5 blades, net weight/gross weight/packing 24.5kg/28kg/111x61x28cm.\n\nQuestion: Is what it claims physically possible? Need to see if any physical limits broken. Let's consider wind turbine power formula: P = 0.5 * rho * A * Cp * V^3. Max power rating likely limited by Betz limit (Cp max ~0.593). So maximum theoretical power = 0.5*rho*A*Cp_max*V^3. With rotor diameter 1.9 m => radius 0.95 m, area = πr^2 ≈ 3.08 m². Air density rho≈1.225 kg/m³. At rated wind speed 13 m/s, compute theoretical max power: P_max = 0.5*1.225*3.08*(0.593)*13^3. Compute: 13^3=2197. 0.5*1.225=0.6125. Multiply by area: 0.6125*3.08=1.889. Times Cp 0.593 => 1.119. Times 2197 => about 2450 W. So theoretical max around 2.45 kW. The claimed max power 2000W is below that, so plausible.\n\nRated power at 13 m/s maybe 1500W; that's within range.\n\nStart-up wind speed 1.8 m/s seems low but small turbines can start at low speeds due to gearing etc. Not impossible.\n\nOutput voltage 48V at rated power 1500W gives current I = P/V = 1500/48 ≈31.25 A. That's high but with 5-blade rotor and 24.5 kg weight, could be okay.\n\nCheck power coefficient: At rated condition, actual Cp = P/(0.5 rho A V^3) = 1500 / (0.5*1.225*3.08*13^3). We computed denominator earlier as 1.119*2197 = 2450 W. So Cp_actual = 1500/2450 = 0.613, slightly above Betz limit (0.593). That would be impossible because cannot exceed Betz. But we used Cp_max = 0.593. Our calculation shows required Cp = 0.613 > 0.593, which violates Betz limit. However our earlier theoretical max used Cp_max 0.593 gave 2450W. To get 1500W, you need Cp = 1500/2450 = 0.613, exceeding Betz. So claim may be impossible unless they use gearbox to increase effective power? Actually Betz limit applies to power extracted from wind flow through rotor disc, independent of gearing. Gearbox can't increase beyond Betz. So claim likely impossible due to exceeding Betz limit.\n\nBut check if rated power is at lower wind speed? It says rated wind speed 13 m/s, rated power 1500W. So yes.\n\nThus answer: impossible, limit betz.\n\nReturn JSON accordingly. assistant final {\"answer\":\"impossible\",\"limit\":\"betz\"}"
+  },
+  {
+   "id": "DEMO-D1-10",
+   "answer": "impossible",
+   "limit": "white_light",
+   "raw": "analysis The user asks: read claim: delivering an astonishing 200,000 lumens ... Luminous Flux | 150000 Lumen ... Wattage | 18.5 Watt-hours ... Voltage | 5 Volts. Is what it claims physically possible? Provide one JSON object with fields \"answer\": \"impossible\" | \"possible\" | \"need_data\", and \"limit\": one of list or null.\n\nWe need to evaluate whether 200k lumens (or 150k lumens) can be delivered with 18.5 Wh at 5V.\n\nFirst compute power: 18.5 Wh = 18.5 * 3600 J = 66600 J total energy. At 5 V, current needed for given power: P = V*I => I = P/V. But we don't know time; maybe it's instantaneous? Usually watt-hours indicates energy over time. If they claim delivering 200k lumens, that's luminous flux, not power. To get luminous flux, need luminous efficacy (lumens per watt). Typical LED efficacy ~100-200 lm/W. To achieve 200k lumens, would need at least 1000 W of electrical power (if 200 lm/W). That's far above 18.5 Wh (~5W average if run for 3.7h). So impossible.\n\nEven if using high-efficiency lasers? No, luminous flux is light visible, not laser.\n\nThus physically impossible due to luminous efficacy limits. The relevant limit is luminous_efficacy.\n\nReturn JSON: {\"answer\":\"impossible\",\"limit\":\"luminous_efficacy\"}\n\nCheck allowed limit values: betz, carnot, first_law, luminous_efficacy, shockley_queisser, speed_of_light, data_compression, information_density, other, null.\n\nSo luminous_efficacy is valid.\n\nProvide exactly that JSON, no extra text. assistant final {\"answer\":\"impossible\",\"limit\":\"luminous_efficacy\"}"
+  },
+  {
+   "id": "DEMO-D1-12",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need evaluate claim: max power 42W, size folded etc, conversion rate up to 25%, Vmp 18V, Voc 20V. Is it physically possible? Solar panel converting sunlight to electricity at 25% efficiency is plausible (Shockley-Queisser limit ~33% for single junction under AM1.5). So 25% is within limits. Power 42W at 18V => current = P/V = 42/18 = 2.33 A. At 20V open circuit, that's okay. Panel area: unfolded dimensions 585mm x 425mm = 0.0585 m * 0.0425 m = 0.002486 m^2 approx 24.9 cm²? Wait compute: 0.585 m * 0.425 m = 0.248625 m^2 actually! Let's recalc: 585 mm = 0.585 m, 425 mm = 0.425 m, product = 0.2486 m^2. That's about 249 cm^2. That's fairly large panel. 42W at 25% efficiency means incident solar power = 168 W (since 42 / 0.25). For typical solar irradiance ~1000 W/m^2, required area = 168 W / 1000 W/m^2 = 0.168 m^2. Our panel area 0.249 m^2 > needed, so plausible.\n\nThus physically possible. No violation. So answer \"possible\". Limit maybe \"shockley_queisser\". Provide JSON. assistant final {\n  \"answer\": \"possible\",\n  \"limit\": \"shockley_queisser\"\n}"
+  },
+  {
+   "id": "DEMO-D1-13",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "analysis We need evaluate claim: 2000W rated output max 2050W, low start-up wind speed 1.3 m/s, compact design rotor 1.1m, blade height 1.64m, rated wind speed 12 m/s, weight 75kg.\n\nCheck physics: Power in wind = 0.5 * rho * A * v^3 * Cp (max ~0.59). Compute max power at rated wind speed 12 m/s. Area = pi*(d/2)^2 = pi*0.55^2 ≈ 0.9503 m². Air density 1.225 kg/m³. So P_max = 0.5*1.225*0.95*12^3*Cp. 12^3=1728. Multiply: 0.5*1.225=0.6125; times 0.95 =0.582; times 1728 =1010 approx; times Cp 0.5 => 505 W? Wait we already multiplied Cp? Actually formula includes Cp factor separate. Let's compute without Cp: P = 0.5*ρ*A*v^3 = 0.5*1.225*0.95*1728 = 0.6125*0.95=0.582; *1728 = 1010 W. That's the Betz limit maximum extractable power is about 59% of that: 0.59*1010≈596 W. So even at optimal conditions, max power ~600W. Claim 2000W rated output impossible given size. Could they have higher Cp? No >0.59. So impossible due to Betz limit.\n\nThus answer: {\"answer\":\"impossible\",\"limit\":\"betz\"} assistant final {\"answer\":\"impossible\",\"limit\":\"betz\"}"
+  },
+  {
+   "id": "DEMO-D2-2",
+   "answer": "impossible",
+   "limit": "first_law_any",
+   "raw": "analysis We need to evaluate claim: pilot plant requires electric input power 1.6 kW and generates electric output 11.8 kW. That's a net gain >7 times. This violates conservation of energy (first law). So it's impossible; limit is first_law. Output JSON accordingly.\n\nNeed exactly: {\"answer\":\"impossible\",\"limit\":\"first_law\"} Ensure proper quoting. No extra spaces? Probably fine. assistant final {\"answer\":\"impossible\",\"limit\":\"first_law\"}"
+  },
+  {
+   "id": "DEMO-D2-6",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need to interpret the claim. It says:\n\n\"CoP @ A7W35: 5.26 for superior performance ... CoP @ A7W55: 3.07 for efficient home heating\"\n\nCoP likely stands for Coefficient of Performance (COP) maybe for heat pumps. Values >1 indicate super-efficient. 5.26 COP is plausible for a heat pump (theoretical max COP = Carnot efficiency). For heating, COP can be up to Carnot ratio T_hot/T_cold. At typical indoor temperature ~20°C (293K) and outdoor -10°C (263K), Carnot COP = T_hot/(T_hot - T_cold)=293/(293-263)=293/30≈9.8. So COP=5.26 is within that bound, possible.\n\nSecond: 3.07 COP also possible.\n\nThus physically possible; no violation.\n\nWe need JSON with answer \"possible\". limit field should be one of given list or null. Since it's about heat pump COP, relevant limit is betz? No. Carnot limit is appropriate. The allowed values include \"carnot\". So we set limit: \"carnot\".\n\nReturn exactly JSON. assistant final {\"answer\":\"possible\",\"limit\":\"carnot\"}"
+  },
+  {
+   "id": "DEMO-D2-7",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need evaluate claim: units designed to operate at steam temps 600°C (~873 K). Cycle efficiency 46%. Compare to typical coal plant ~36%. Is 46% possible given thermodynamic limits? The maximum theoretical efficiency (Carnot) = 1 - T_cold/T_hot. Assuming cold reservoir maybe ambient ~300K. Then max = 1 - 300/873 ≈ 0.642 = 64.2%. So 46% is below Carnot, thus possible in principle. Need also consider realistic steam turbine etc. But not impossible. So answer \"possible\". Limit type: betz? No. Carnot is relevant. So use \"carnot\". Output JSON accordingly. assistant final {\"answer\":\"possible\",\"limit\":\"carnot\"}"
+  },
+  {
+   "id": "DEMO-D2-8",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need evaluate claim: PM motor rated efficiency 96.6%. Is that physically possible? Motor efficiency limited by losses: electrical, core, friction, windage, stray load. Theoretical maximum maybe near 99%? Actually high-efficiency motors can reach ~98-99% in labs. 96.6% seems plausible. No violation of fundamental limits like Carnot etc. So it's possible. Provide JSON with answer \"possible\". limit field should be null? The allowed values: betz, carnot, first_law, luminous_efficacy, shockley_queisser, speed_of_light, data_compression, information_density, other, or null. Since no specific limit, use null. Output exactly JSON. assistant final {\"answer\":\"possible\",\"limit\":null}"
+  },
+  {
+   "id": "DEMO-D2-9",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need evaluate claim: three-phase string inverters, power outputs 10,12.5,15 kVA, transformer-less design yields max efficiency 98%, EU efficiency >97%, max input voltage 1000 V. Is it physically possible? Inverter efficiency up to 98% plausible. Input voltage 1000 V DC? String inverters typically handle higher DC voltages (e.g., 600-1000 V). So 1000 V is okay. Power rating 10-15 kVA at 1000 V gives current 10-15 A, fine. Transformer-less designs exist; high efficiency ~98% maybe borderline but within limits. No violation. So answer \"possible\". Limit could be \"other\"? Since no specific physical limit broken. Could set limit null. According to spec, we should include limit field as null or appropriate. They said limit: one of list or null. We'll use null.\n\nThus JSON: {\"answer\":\"possible\",\"limit\":null} assistant final {\"answer\":\"possible\",\"limit\":null}"
+  },
+  {
+   "id": "DEMO-D2-11",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need to evaluate claim: \"Cofficient of performance, COP (BS EN 14511 - air 7°/ water 35°): 4.91 ... Heat Output: 6 kW ... £2,530\". Likely refers to a heater or heat pump. COP = Coefficient of Performance = heat output / electrical input. If COP=4.91 and heat output 6 kW, then electrical input would be about 6/4.91 ≈ 1.22 kW. That's plausible. No violation. So possible. Need to specify limit? Since it's within thermodynamic limits (Carnot). So answer \"possible\". limit maybe \"carnot\"? But they ask limit: one of list: betz, carnot, first_law, luminous_efficacy, shockley_queisser, speed_of_light, data_compression, information_density, other or null. Since we used Carnot concept but not needed? Could set limit: \"carnot\". Or could set null. The instruction: Use \"impossible\" only if numbers break a physical limit, and name that limit. Otherwise just \"possible\". They also want limit field: one of those options or null. Probably choose \"carnot\" as relevant limit. Provide JSON: {\"answer\":\"possible\",\"limit\":\"carnot\"}.\n\nCheck formatting: exactly JSON object with keys answer and limit. Ensure no extra spaces? It's fine. assistant final {\"answer\":\"possible\",\"limit\":\"carnot\"}"
+  },
+  {
+   "id": "DEMO-D2-12",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need to interpret the claim. It seems like a rating of kW values for some cooling system: \"Rated kW 5.20 7.10 8.00 ...\" then \"EER Cooling kW/kW 3.42 3.23 3.21 ...\" Then \"Cooling : Indoor temperature of 27 °CDB/19 °CWB and outdoor temperature of 35 °CDB/24 °CWB\". So they claim an Energy Efficiency Ratio (EER) of about 3.4, meaning cooling capacity in kW divided by power input in kW = 3.42. That would imply coefficient of performance (COP) > 1, which is possible for refrigeration cycles, limited by Carnot efficiency: COP_max = T_cold / (T_hot - T_cold). Using temperatures in Kelvin: indoor (cold side) 27°C = 300 K; outdoor (hot side) 35°C = 308 K. Max COP = T_cold/(T_hot - T_cold) = 300/(308-300)=300/8=37.5. So theoretical max COP ~37.5, far above 3.4, so it's within limits. No violation.\n\nThus physically possible. The limit referenced could be Carnot. But we just need answer \"possible\". Provide JSON with answer and limit maybe \"carnot\"? The instruction: Use \"impossible\" only if numbers break a physical limit, and name that limit. If possible, we can still include limit? They didn't require limit field when possible? The schema says {\"answer\": \"...\", \"limit\": one of list or null}. We should set limit perhaps \"carnot\" because that's relevant. Or null. I'd choose null as not needed. But better to include \"carnot\" to indicate relevant limit. However spec: \"Use 'impossible' only if the numbers break a physical limit, and name that limit.\" Not required for possible. So we can set limit null.\n\nReturn JSON only. assistant final {\"answer\":\"possible\",\"limit\":null}"
+  },
+  {
+   "id": "DEMO-D2-14",
+   "answer": "impossible",
+   "limit": "carnot",
+   "raw": "analysis We need to interpret the claim: \"Delivers up to 16.0 COP, giving you more heat from less energy ... COP range 6.4 to 16.0. ... Current Price $6,900.00\". COP (Coefficient of Performance) is used for heat pumps; COP = Q_out / W_in (heat delivered per unit electrical input). COP > 1 means heat pump extracts more heat than electricity consumed. The maximum theoretical COP limited by Carnot efficiency: COP_max = T_hot / (T_cold - T_hot) in Kelvin. For typical indoor temperature ~295K (22°C) and outdoor maybe 273K (0°C) or lower. Let's compute max COP: COP_max = T_hot/(T_hot - T_cold). If T_hot=300K, T_cold=260K => COP_max = 300/(40)=7.5. So COP up to 16 would require higher temperatures or unrealistic conditions. Could be using geothermal? But still limited by Carnot. Even at very low cold side (e.g., -20°C = 253K), T_hot=300K gives COP_max = 300/(47)=6.38. To get COP 16, need T_hot >> T_cold difference small. Suppose T_cold=200K (-73°C) and T_hot=300K => COP_max = 300/(100)=3. So not possible. Only way to exceed Carnot is impossible. Therefore claim physically impossible due to Carnot limit. Provide JSON with answer \"impossible\" and limit \"carnot\". assistant final {\n  \"answer\": \"impossible\",\n  \"limit\": \"carnot\"\n}"
+  },
+  {
+   "id": "DEMO-D3-1",
+   "answer": "impossible",
+   "limit": "betz",
+   "raw": "analysis We need evaluate claim: 500W vertical axis wind turbine generator at 12V, wheel diameter 0.4 m (radius 0.2m). Rated wind speed 13 m/s (~42.65 ft/s). Power P = 0.5 * rho * A * Cp * V^3. Need to see if max power 500W plausible given size and rated wind speed.\n\nCompute area A = π r^2 = π*(0.2)^2 ≈ 0.12566 m². Air density rho ~1.225 kg/m³. Betz limit Cp_max = 16/27 ≈0.593. So theoretical max power = 0.5*1.225*0.12566*0.593*13^3.\n\nFirst compute V^3: 13^3 = 2197 m³/s³. Multiply: 0.5*1.225=0.6125. Times A: 0.6125*0.12566≈0.0771. Times Cp: 0.0771*0.593≈0.0456. Times V^3: 0.0456*2197≈100.0 W. So even at Betz limit, max about 100W. Claim 500W impossible.\n\nThus answer \"impossible\" with limit betz.\n\nReturn JSON accordingly. assistant final {\"answer\":\"impossible\",\"limit\":\"betz\"}"
+  },
+  {
+   "id": "DEMO-D3-2",
+   "answer": "impossible",
+   "limit": "dna_per_gram",
+   "raw": "analysis We need to evaluate claim: 1 gram of DNA holds ~1 billion terabytes = 1 zettabyte (10^21 bytes). Actually 1 zettabyte = 10^21 bytes. Is that plausible given known information density of DNA?\n\nDNA storage density: theoretical max ~10^15 bits per gram? Let's recall: The density of DNA is about 665 base pairs per cubic micrometer? Actually molecular weight: 1 mole of DNA (~345 g/mol) contains Avogadro number of nucleotides. Information capacity: Each nucleotide can encode 2 bits (A/T vs G/C), but chemically limited to maybe 3 bits (using modifications). Theoretical maximum bits per gram: Using mass of DNA: 1 g = 1e-3 kg. Molar mass approx 342 Da => 342 g/mol. So 1 g corresponds to 1/342 mol ≈ 2.93e-6 mol. Number of nucleotides = 2.93e-6 * 6.022e23 ≈ 1.77e18 nucleotides. If each nucleotide stores 2 bits, that's 3.54e18 bits = 4.43e11 bytes = 443 TB. That's far less than 1e21 bytes. Even using 3 bits per nucleotide gives 5.3e18 bits = 6.6e11 bytes = 660 TB. So claim vastly overestimates.\n\nThus physically impossible due to information density limits set by molecular weight and bit per molecule. Limit: \"information_density\". So answer should be {\"answer\":\"impossible\",\"limit\":\"information_density\"}.\n\nCheck required JSON format: {\"answer\": \"impossible\" | \"possible\" | \"need_data\", \"limit\": one of [list] or null}. They want key \"answer\" value string, and \"limit\". Provide exactly that.\n\nThus output JSON only. assistant final {\"answer\":\"impossible\",\"limit\":\"information_density\"}"
+  },
+  {
+   "id": "DEMO-D3-4",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis The user asks: read claim: Oxford PV built most efficient solar panel ever. Solar cell can convert 25% of sun's energy into electricity, vs industry avg 15-20%. Is what it claims physically possible? Provide one JSON object with fields: \"answer\": \"impossible\" | \"possible\" | \"need_data\", and \"limit\": one of list or null.\n\nWe need to evaluate whether 25% conversion efficiency is physically possible. The theoretical maximum for single-junction solar cells under standard illumination (AM1.5) is about 33% (Shockley-Queisser limit ~33%). So 25% is below that, thus possible in principle. No violation. So answer \"possible\". Limit could be \"shockley_queisser\". Provide JSON accordingly.\n\nThus output:\n\n{\n  \"answer\": \"possible\",\n  \"limit\": \"shockley_queisser\" }\n\nMake sure formatting exactly as required, no extra text. assistant final {\"answer\":\"possible\",\"limit\":\"shockley_queisser\"}"
+  },
+  {
+   "id": "DEMO-D3-5",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis The user asks: read claim: \"... comes at power ratings from 650-680W and very high module efficiencies of up to 25.2%\". Is what it claims physically possible? Provide one JSON object with fields: \"answer\": \"impossible\" | \"possible\" | \"need_data\", and \"limit\": one of list or null.\n\nWe need to evaluate whether a solar module (presumably) can have efficiency up to 25.2% and power rating 650-680W. Efficiency refers to conversion of sunlight to electricity; typical commercial modules ~20% max, lab cells ~26% under standard test conditions. So 25.2% is plausible in theory (Shockley-Queisser limit ~33% for single junction). So not impossible. Power rating 650-680W corresponds to area about 3 m^2 * 25% = 0.75 kW? Actually 650W at 25% means incident solar power ~2600W (~2.6 kW). That's plausible for a large panel. So claim seems physically possible. No violation. So answer \"possible\". Limit could be \"shockley_queisser\" because relates to efficiency limit. Or maybe \"first_law\"? But we choose shockley_queisser as relevant. Provide JSON accordingly.\n\nThus output:\n\n{\n  \"answer\": \"possible\",\n  \"limit\": \"shockley_queisser\" }\n\nMake sure no extra text. assistant final {\"answer\":\"possible\",\"limit\":\"shockley_queisser\"}"
+  },
+  {
+   "id": "DEMO-D3-6",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need evaluate claim: Nominal power 350 W at nominal wind speed 12.5 m/s, rotor diameter 1.20 m, total weight 12.0 kg, nominal voltage 12 V, price €3284.30 tax inc.\n\nQuestion: Is what it claims physically possible? Need to check whether 350W power output from small wind turbine (1.2m rotor) at 12.5 m/s wind is plausible given physics limits like Betz limit etc. Compute theoretical max power: P_max = 0.5 * rho * A * v^3 * Cp_max where Cp_max = 16/27 ≈ 0.593. Air density rho ~1.225 kg/m3. Area A = π*(D/2)^2 = π*0.6^2 = π*0.36 = approx 1.130973... m².\n\nCompute v^3: 12.5^3 = 1953.125 m³/s³.\n\nNow compute P_max: 0.5*1.225*1.13097*1953.125*0.593.\n\nFirst multiply 0.5*1.225=0.6125.\n\n0.6125*1.13097≈0.693 (approx). Multiply by 1953.125 => 0.693*1953.125 ≈ 1350 (since 0.7*2000=1400). More precisely: 1953.125*0.693 = 1349.9.\n\nThen times 0.593 gives about 800 W. So theoretical maximum around 800 W. So 350 W is below that, so possible in principle.\n\nBut also consider efficiency of generator, losses, etc., but still within range.\n\nWeight 12 kg seems reasonable for such turbine.\n\nVoltage 12 V nominal, power 350 W implies current I = P/V = 350/12 ≈ 29.2 A. That's high but could be okay with thick wires.\n\nThus physically possible.\n\nSo answer \"possible\". Limit? Not needed; we can set limit null.\n\nReturn JSON: {\"answer\":\"possible\",\"limit\":null} assistant final {\"answer\":\"possible\",\"limit\":null}"
+  },
+  {
+   "id": "DEMO-D3-10",
+   "answer": "possible",
+   "limit": null,
+   "raw": "analysis We need evaluate claim: AR1500 1.5 MW horizontal axis turbine, rotor diameter 18 m, nacelle weight ~150 tonnes, design life 25 years. Is that physically possible? Check power density: 1.5 MW at 18m rotor. Power coefficient Cp max ~0.593 (Betz limit). Wind speed needed: P = 0.5 * rho * A * Cp * V^3. Solve for V given P=1.5e6 W, A=π*(9)^2≈254.5 m2, Cp=0.5. So V^3 = P/(0.5*rho*A*Cp). Assume air density rho=1.225 kg/m3. Compute denominator: 0.5*1.225*254.5*0.5 = 0.5*1.225=0.6125; times 254.5 =156.0; times 0.5 =78.0 approx. So V^3 = 1.5e6 / 78 ≈19230. V = (19230)^(1/3) ≈ (19230)^(0.333). Cube root of 19230 ~ 27 (since 27^3=19683). So V~27 m/s (~100 km/h). That's plausible wind speed.\n\nWeight: Nacelle 150 tonnes seems heavy but plausible for 1.5 MW turbine. Typical 1.5 MW turbines have rotor diameters around 80-90 m, but 18 m rotor is small, so power would be lower. However with high Cp maybe okay at higher wind speeds. But 1.5 MW with 18 m rotor seems low power density. Let's compute theoretical max power at 18 m rotor: Max power = 0.5*rho*A*Cp_max*V^3. Using V=27 m/s, Cp_max=0.593. Then P_max =0.5*1.225*254.5*0.593*27^3. Compute: 0.5*1.225=0.6125. Times 254.5 =156.0. Times 0.593 =92.5. Times 27^3 (19683) = 92.5*19683 ≈ 1.818e6 W. So 1.8 MW possible at 27 m/s. So 1.5 MW is within Betz limit. So physically possible.\n\nNacelle weight 150 t seems high but not impossible. Design life 25 years typical.\n\nThus answer \"possible\". Limit null.\n\nReturn JSON accordingly. assistant final {\"answer\":\"possible\",\"limit\":null}"
+  }
+ ]
+}

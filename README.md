@@ -27,6 +27,12 @@ Raw answers for every row are in [`results/`](results). Reproduce any row:
 python score.py results/qwen2.5-coder-7b-instruct-nf4.json
 ```
 
+## Open national models
+
+The same 25 claims given to open models from several countries: [6 December 2026](results/national-2026-12-06) and two LLM-jp models from Japan, [14 December 2026](results/national-2026-12-14). Raw answers and a table in each folder.
+
+The answer keys of our closed waves (1 to 13) and of the transfer set are fingerprinted with SHA-256 at [ontostandard.org/keys](https://ontostandard.org/keys/).
+
 ## Results on the closed sets (aggregate numbers only)
 
 Two larger sets we keep closed, so that they keep measuring. v1: 100 real claims (47 impossible, 36 possible, 17 lack the data to decide). v2: 101 real claims (29 / 44 / 28), never used for development.
